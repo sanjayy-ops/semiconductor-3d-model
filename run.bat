@@ -1,7 +1,7 @@
 @echo off
-title APEX FAB: From Atoms to AI
+title APEX FAB
 echo ========================================================
-echo APEX FAB: From Atoms to AI - Local Launcher
+echo APEX FAB - Local Launcher
 echo ========================================================
 echo Starting local web server on port 8085...
 echo Opening your default browser...

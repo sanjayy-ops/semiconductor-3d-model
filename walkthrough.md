@@ -1,10 +1,10 @@
-# Semiconductor Visualization – APEX FAB: From Atoms to AI
+# Semiconductor Visualization – APEX FAB
 **Interactive 3D Digital Twin & Advanced ECE Educational Simulation Platform**
 
 ---
 
 ### Project Summary
-The **APEX FAB: From Atoms to AI** platform is a full-scale, production-ready interactive 3D digital twin and multi-physics semiconductor simulation suite. It models a next-generation sub-2nm GigaFab complex across 12 orders of physical magnitude ($10^3\text{ m}$ to $10^{-10}\text{ m}$).
+The **APEX FAB** platform is a full-scale, production-ready interactive 3D digital twin and multi-physics semiconductor simulation suite. It models a next-generation sub-2nm GigaFab complex across 12 orders of physical magnitude ($10^3\text{ m}$ to $10^{-10}\text{ m}$).
 
 All existing baseline features (3D GigaFab explode views, FOUP/AMHS logistics loops, High-NA EUV optical trains, GAA nanosheet physics, 3D packaging with HBM4, sound synthesis, and telemetry) are **100% preserved and fully operational**.
 

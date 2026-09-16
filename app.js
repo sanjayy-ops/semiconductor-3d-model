@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Semiconductor Visualization – APEX FAB: From Atoms to AI
+   Semiconductor Visualization – APEX FAB
    Production-Ready Interactive 3D Digital Twin & Scientific Simulator
    ========================================================================== */
 

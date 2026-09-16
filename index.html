@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Semiconductor Visualization – APEX FAB: From Atoms to AI</title>
+  <meta name="description" content="Production-ready high-fidelity interactive 3D digital twin of a next-generation semiconductor GigaFab. Explode view, High-NA EUV optics, GAA nanosheet transistors, and 3D packaging.">
+  
+  <!-- Modern Engineering Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Three.js & Controls -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- ====================================================================
+         TOP HEADER: Full Official Title & Real-Time Telemetry Badges
+         ==================================================================== -->
+    <header class="app-header">
+      <div class="header-brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24">
+            <rect x="2" y="2" width="20" height="20" rx="3" stroke="currentColor"/>
+            <path d="M7 2v4M12 2v4M17 2v4M7 18v4M12 18v4M17 18v4M2 7h4M2 12h4M2 17h4M18 7h4M18 12h4M18 17h4"/>
+            <circle cx="12" cy="12" r="3" fill="currentColor" fill-opacity="0.3"/>
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <h1>Semiconductor Visualization – <span class="highlight">APEX FAB: From Atoms to AI</span></h1>
+          <div class="subtitle">
+            <span class="tag">DIGITAL TWIN v4.2</span>
+            <span>NEXT-GEN 2nm GIGAFAB • HIGH-NA EUV • BACKSIDE POWER • HBM4</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real-Time Fab Telemetry Badges -->
+      <div class="header-telemetry">
+        <div class="telemetry-chip">
+          <span class="chip-label">Cleanroom Environment</span>
+          <span class="chip-value">
+            <span class="pulse-dot"></span>
+            <span id="telemetry-particles">0.0 / m³ (ISO 1)</span>
+          </span>
+        </div>
+
+        <div class="telemetry-chip">
+          <span class="chip-label">13.5nm EUV Source</span>
+          <span class="chip-value">
+            <span class="pulse-dot cyan"></span>
+            <span id="telemetry-euv-power">508.4 W @ IF</span>
+          </span>
+        </div>
+
+        <div class="telemetry-chip">
+          <span class="chip-label">Target Output</span>
+          <span class="chip-value">
+            <span class="pulse-dot amber"></span>
+            <span id="telemetry-wspm">102,640 WSPM</span>
+          </span>
+        </div>
+
+        <div class="telemetry-chip">
+          <span class="chip-label">Thermal Stability</span>
+          <span class="chip-value">
+            <span class="pulse-dot"></span>
+            <span id="telemetry-temp">20.00 °C</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Header Action Utilities -->
+      <div class="header-actions">
+        <button id="btn-sound-toggle" class="btn-icon" title="Toggle Cleanroom Audio Synthesis">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+        </button>
+        <button id="btn-info-modal" class="btn-icon" title="Architecture & Pedagogy Spec">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ====================================================================
+         MAIN WORKSPACE: 3-Column Engineering Layout
+         ==================================================================== -->
+    <main class="app-workspace">
+
+      <!-- ------------------------------------------------------------------
+           LEFT SIDEBAR: Summary of System Upgrades & Implementations
+           ------------------------------------------------------------------ -->
+      <aside class="sidebar-left">
+        <div class="sidebar-header">
+          <h2>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            System Upgrades & Implementations
+          </h2>
+          <p>Select visualization module & calibrate engineering parameters</p>
+        </div>
+
+        <!-- 5 Numbered Modules Navigation -->
+        <nav class="module-nav-list">
+          <button class="module-btn active" data-mode="1">
+            <span class="module-num">01</span>
+            <div class="module-info">
+              <span class="module-title">3D GigaFab Digital Twin</span>
+              <span class="module-desc">Continuous multi-tier Explode breakdown</span>
+            </div>
+          </button>
+
+          <button class="module-btn" data-mode="2">
+            <span class="module-num">02</span>
+            <div class="module-info">
+              <span class="module-title">12 Orders of Magnitude Scale</span>
+              <span class="module-desc">1.00 km campus down to 0.2 nm silicon lattice</span>
+            </div>
+          </button>
+
+          <button class="module-btn" data-mode="3">
+            <span class="module-num">03</span>
+            <div class="module-info">
+              <span class="module-title">High-NA EUV Scanner Lab</span>
+              <span class="module-desc">0.55 NA vs 0.33 NA, LPP source & anamorphic reticle</span>
+            </div>
+          </button>
+
+          <button class="module-btn" data-mode="4">
+            <span class="module-num">04</span>
+            <div class="module-info">
+              <span class="module-title">GAA Nanosheet & Backside Power</span>
+              <span class="module-desc">360° HKMG, electron drift & BSPDN nano-TSVs</span>
+            </div>
+          </button>
+
+          <button class="module-btn" data-mode="5">
+            <span class="module-num">05</span>
+            <div class="module-info">
+              <span class="module-title">2.5D / 3D Packaging & HBM4</span>
+              <span class="module-desc">BGA, TSV interposer, logic die & 16-high HBM4 stack</span>
+            </div>
+          </button>
+
+          <button class="module-btn" data-mode="6">
+            <span class="module-num">06</span>
+            <div class="module-info">
+              <span class="module-title">Process Flow Simulator</span>
+              <span class="module-desc">10-step fabrication flow & 3D cross-section</span>
+            </div>
+          </button>
+
+          <button class="module-btn" data-mode="7">
+            <span class="module-num">07</span>
+            <div class="module-info">
+              <span class="module-title">Process-to-Circuit & MC</span>
+              <span class="module-desc">Variations, Monte Carlo & sensitivity ranking</span>
+            </div>
+          </button>
+        </nav>
+
+        <!-- Dynamic Sub-Control Deck per Active Mode -->
+        <div class="module-control-deck">
+
+          <!-- MODE 1 CONTROLS: Digital Twin Exploder -->
+          <div class="mode-control-deck-section" data-mode="1" style="display: flex; flex-direction: column; gap: 16px;">
+            <div class="control-group">
+              <div class="control-group-title">
+                <span>Multi-Tier Explode Isolation</span>
+                <span class="slider-value-badge" id="val-explode">0%</span>
+              </div>
+              <div class="slider-container">
+                <input type="range" id="slider-explode" class="range-slider" min="0" max="100" value="0">
+                <div class="slider-label-row">
+                  <span>Assembled Fab</span>
+                  <span>Full Tier Separation</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-group-title">Cleanroom Structural Layers</div>
+              <div class="toggle-grid">
+                <div class="toggle-chip active" id="toggle-roof">
+                  <span class="dot"></span>
+                  <span>Ceiling FFUs</span>
+                </div>
+                <div class="toggle-chip active" id="toggle-amhs">
+                  <span class="dot"></span>
+                  <span>FOUP Track</span>
+                </div>
+                <div class="toggle-chip active" id="toggle-subfab">
+                  <span class="dot"></span>
+                  <span>Subfab Piping</span>
+                </div>
+                <div class="toggle-chip active" id="toggle-airflow">
+                  <span class="dot"></span>
+                  <span>Laminar Airflow</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-group-title">Camera Perspectives</div>
+              <div class="preset-btn-row">
+                <button class="btn-preset" data-camera-preset="iso">Isometric</button>
+                <button class="btn-preset" data-camera-preset="top">Top-Down</button>
+                <button class="btn-preset" data-camera-preset="bay">Tool Bay</button>
+                <button class="btn-preset" data-camera-preset="subfab">Subfab</button>
+                <button class="btn-preset" data-camera-preset="caissons">Caissons</button>
+                <button class="btn-preset" data-camera-preset="overview">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- MODE 2 CONTROLS: Scale Journey Navigation -->
+          <div class="mode-control-deck-section" data-mode="2" style="display: none; flex-direction: column; gap: 16px;">
+            <div class="control-group">
+              <div class="control-group-title">12 Orders Physical Scale Traverser</div>
+              <p style="font-size: 11px; color: var(--text-secondary);">
+                Interactive trajectory from macroscopic facility down to atomic diamond cubic silicon lattice (0.235 nm bond length).
+              </p>
+              <button id="btn-tour-toggle" class="btn-preset" style="padding: 10px; font-weight: 700; color: var(--cyan-primary); border-color: var(--cyan-primary);">
+                Auto Scale Tour
+              </button>
+            </div>
+          </div>
+
+          <!-- MODE 3 CONTROLS: High-NA EUV Scanner Lab -->
+          <div class="mode-control-deck-section" data-mode="3" style="display: none; flex-direction: column; gap: 16px;">
+            <div class="control-group">
+              <div class="control-group-title">Numerical Aperture (NA)</div>
+              <div class="preset-btn-row">
+                <button class="btn-preset" data-na-val="0.33">0.33 NA Std</button>
+                <button class="btn-preset active" data-na-val="0.55">0.55 High-NA</button>
+                <button class="btn-preset" data-na-val="0.75">0.75 Hyper-NA</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-group-title">
+                <span>Process Factor (k₁)</span>
+                <span class="slider-value-badge" id="val-k1">0.33</span>
+              </div>
+              <input type="range" id="slider-k1" class="range-slider" min="0.28" max="0.45" step="0.01" value="0.33">
+            </div>
+
+            <div class="control-group">
+              <div class="control-group-title">
+                <span>Focus Factor (k₂)</span>
+                <span class="slider-value-badge" id="val-k2">0.55</span>
+              </div>
+              <input type="range" id="slider-k2" class="range-slider" min="0.40" max="0.80" step="0.01" value="0.55">
+            </div>
+
+            <div class="control-group">
+              <div class="control-group-title">Live Rayleigh Solvers</div>
+              <div class="equation-box">
+                <div class="equation-row">
+                  <span class="math">CD = k₁ · (λ / NA)</span>
+                  <span class="calc-result" id="calc-cd-val">8.10 nm</span>
+                </div>
+                <div class="equation-row">
+                  <span class="math">DOF = k₂ · (λ / NA²)</span>
+                  <span class="calc-result" id="calc-dof-val">24.55 nm</span>
+                </div>
+                <div class="equation-row">
+                  <span class="math">Pitch = λ / NA</span>
+                  <span class="calc-result" id="calc-halfpitch-val">12.27 nm</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MODE 4 CONTROLS: GAA Nanosheet & Backside Power -->
+          <div class="mode-control-deck-section" data-mode="4" style="display: none; flex-direction: column; gap: 16px;">
+            <div class="control-group">
+              <div class="control-group-title">
+                <span>Gate Bias Voltage (V_GS)</span>
+                <span class="slider-value-badge" id="val-vgs">0.75 V</span>
+              </div>
+              <input type="range" id="slider-vgs" class="range-slider" min="0.0" max="1.2" step="0.05" value="0.75">
+              <div class="slider-label-row">
+                <span>0.0V (Off)</span>
+                <span>V_th ≈ 0.35V</span>
+                <span>1.2V (Max)</span>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-group-title">Power Delivery Network</div>
+              <div class="toggle-grid">
+                <div class="toggle-chip active" id="toggle-bspdn">
+                  <span class="dot"></span>
+                  <span>Backside Power (BSPDN)</span>
+                </div>
+                <div class="toggle-chip" id="toggle-gate-cutaway">
+                  <span class="dot"></span>
+                  <span>HKMG Cutaway</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-group-title">Drive Current Telemetry</div>
+              <div class="equation-box">
+                <div class="equation-row">
+                  <span class="math">Channel I_DS:</span>
+                  <span class="calc-result" id="calc-ids-val">1.28 mA/µm</span>
+                </div>
+                <div class="equation-row">
+                  <span class="math">IR Drop Reduction:</span>
+                  <span class="calc-result" style="color: var(--green-primary);">-32.4%</span>
+                </div>
+                <div class="equation-row">
+                  <span class="math">Standard Cell Shrink:</span>
+                  <span class="calc-result" style="color: var(--cyan-primary);">+21.0% Density</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MODE 5 CONTROLS: 2.5D / 3D Packaging -->
+          <div class="mode-control-deck-section" data-mode="5" style="display: none; flex-direction: column; gap: 16px;">
+            <div class="control-group">
+              <div class="control-group-title">
+                <span>Packaging Explode Height</span>
+                <span class="slider-value-badge" id="val-pkg-explode">0%</span>
+              </div>
+              <input type="range" id="slider-pkg-explode" class="range-slider" min="0" max="100" value="0">
+            </div>
+
+            <div class="control-group">
+              <div class="control-group-title">Thermal & Interconnect Inspection</div>
+              <div class="toggle-grid">
+                <div class="toggle-chip" id="toggle-thermal">
+                  <span class="dot"></span>
+                  <span>Thermal Heatmap</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-group-title">HBM4 Memory Subsystem</div>
+              <div class="equation-box">
+                <div class="equation-row">
+                  <span class="math">Stack Count:</span>
+                  <span class="calc-result">6× HBM4 (288GB)</span>
+                </div>
+                <div class="equation-row">
+                  <span class="math">Bus Width:</span>
+                  <span class="calc-result">2048-bit / stack</span>
+                </div>
+                <div class="equation-row">
+                  <span class="math">Aggregate Bandwidth:</span>
+                  <span class="calc-result" style="color: var(--cyan-primary);">19.8 TB/s</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MODE 6 CONTROLS: Step-by-Step Process Flow Simulator -->
+          <div class="mode-control-deck-section" data-mode="6" style="display: none; flex-direction: column; gap: 16px;">
+            <div class="control-group">
+              <div class="control-group-title">
+                <span>Fabrication Sequence Stepper</span>
+                <span class="flow-step-badge" id="flow-step-counter">Step 1 / 10</span>
+              </div>
+              <div class="flow-timeline-track">
+                <div class="flow-timeline-node active" data-flow-step="1">1</div>
+                <div class="flow-timeline-node" data-flow-step="2">2</div>
+                <div class="flow-timeline-node" data-flow-step="3">3</div>
+                <div class="flow-timeline-node" data-flow-step="4">4</div>
+                <div class="flow-timeline-node" data-flow-step="5">5</div>
+                <div class="flow-timeline-node" data-flow-step="6">6</div>
+                <div class="flow-timeline-node" data-flow-step="7">7</div>
+                <div class="flow-timeline-node" data-flow-step="8">8</div>
+                <div class="flow-timeline-node" data-flow-step="9">9</div>
+                <div class="flow-timeline-node" data-flow-step="10">10</div>
+              </div>
+              <div class="flow-controls-row">
+                <button id="btn-flow-prev" class="btn-preset" style="flex: 1;">◀ Prev Step</button>
+                <button id="btn-flow-play" class="btn-preset active" style="flex: 1; color: var(--cyan-primary);">▶ Auto Play</button>
+                <button id="btn-flow-next" class="btn-preset" style="flex: 1;">Next Step ▶</button>
+              </div>
+            </div>
+
+            <div class="flow-step-detail-card">
+              <div class="flow-step-name" id="flow-step-title">1. Superlattice Epitaxy (Si / SiGe)</div>
+              <div class="flow-step-desc" id="flow-step-desc">
+                Crystalline growth of alternating Si and Si0.7Ge0.3 layers on 300mm substrate using low-pressure chemical vapor deposition (LPCVD).
+              </div>
+              <div class="flow-step-tags">
+                <span class="flow-tag" id="flow-tool-tag">Applied Materials Epi Centura</span>
+                <span class="flow-tag" id="flow-chemistry-tag">SiH4 + GeH4 @ 650°C</span>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-group-title">Electrical Impact at this Step</div>
+              <div class="equation-box">
+                <div class="equation-row">
+                  <span class="math">Extracted State:</span>
+                  <span class="calc-result" id="flow-elec-state" style="color: var(--amber-primary);">Passive Superlattice</span>
+                </div>
+                <div class="equation-row">
+                  <span class="math">Conducting Channels:</span>
+                  <span class="calc-result" id="flow-elec-channels">0 / 3 Active</span>
+                </div>
+                <div class="equation-row">
+                  <span class="math">Sheet Resistance:</span>
+                  <span class="calc-result" id="flow-elec-rsheet">Open Circuit (∞)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MODE 7 CONTROLS: Process-to-Device-to-Circuit Chain & Monte Carlo -->
+          <div class="mode-control-deck-section" data-mode="7" style="display: none; flex-direction: column; gap: 16px;">
+            <div class="control-group">
+              <div class="control-group-title">
+                <span>Process Parameters (Physics Chain)</span>
+                <button id="btn-reset-process-params" class="btn-preset" style="padding: 2px 6px; font-size: 9px;">Reset</button>
+              </div>
+              <div class="param-grid">
+                <div class="param-card">
+                  <div class="param-card-header">
+                    <span>EUV Dose</span>
+                    <span class="param-card-val" id="val-param-dose">45 mJ</span>
+                  </div>
+                  <input type="range" id="slider-param-dose" class="range-slider" min="25" max="75" step="1" value="45">
+                </div>
+                <div class="param-card">
+                  <div class="param-card-header">
+                    <span>EUV Focus</span>
+                    <span class="param-card-val" id="val-param-focus">0 nm</span>
+                  </div>
+                  <input type="range" id="slider-param-focus" class="range-slider" min="-25" max="25" step="1" value="0">
+                </div>
+                <div class="param-card">
+                  <div class="param-card-header">
+                    <span>Sheet Thick T_ns</span>
+                    <span class="param-card-val" id="val-param-tns">5.0 nm</span>
+                  </div>
+                  <input type="range" id="slider-param-tns" class="range-slider" min="3.0" max="8.0" step="0.1" value="5.0">
+                </div>
+                <div class="param-card">
+                  <div class="param-card-header">
+                    <span>Sheet Width W_ns</span>
+                    <span class="param-card-val" id="val-param-wns">30 nm</span>
+                  </div>
+                  <input type="range" id="slider-param-wns" class="range-slider" min="15" max="45" step="1" value="30">
+                </div>
+                <div class="param-card">
+                  <div class="param-card-header">
+                    <span>Via Contact R</span>
+                    <span class="param-card-val" id="val-param-rvia">12 Ω</span>
+                  </div>
+                  <input type="range" id="slider-param-rvia" class="range-slider" min="3" max="50" step="1" value="12">
+                </div>
+                <div class="param-card">
+                  <div class="param-card-header">
+                    <span>Gate EOT</span>
+                    <span class="param-card-val" id="val-param-eot">1.10 nm</span>
+                  </div>
+                  <input type="range" id="slider-param-eot" class="range-slider" min="0.70" max="1.80" step="0.05" value="1.10">
+                </div>
+              </div>
+            </div>
+
+            <!-- Monte Carlo Simulation Engine -->
+            <div class="control-group">
+              <div class="control-group-title">
+                <span>Monte Carlo Variation Engine</span>
+                <div style="display: flex; gap: 4px;">
+                  <button class="btn-preset active" data-mc-samples="50">50</button>
+                  <button class="btn-preset" data-mc-samples="100">100</button>
+                  <button class="btn-preset" data-mc-samples="200">200</button>
+                </div>
+              </div>
+              <button id="btn-run-monte-carlo" class="btn-preset" style="padding: 9px; font-weight: 700; color: var(--cyan-primary); border-color: var(--cyan-primary); background: rgba(0,240,255,0.12);">
+                ⚡ Run Monte Carlo (200 Runs)
+              </button>
+
+              <!-- Metric view toggle -->
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px;">
+                <span style="font-size: 10px; font-family: var(--font-mono); color: var(--text-muted);">DISTRIBUTION METRIC:</span>
+                <select id="select-mc-metric" style="background: #161b24; border: 1px solid var(--border-subtle); color: var(--cyan-primary); font-family: var(--font-mono); font-size: 10px; padding: 2px 6px; border-radius: 4px; outline: none;">
+                  <option value="fo4">FO4 Delay (ps)</option>
+                  <option value="vth">Threshold V_th (mV)</option>
+                  <option value="ion">On-Current I_on (mA/µm)</option>
+                  <option value="snm">SRAM Read SNM (mV)</option>
+                  <option value="power">Active Power (µW)</option>
+                </select>
+              </div>
+
+              <!-- Interactive Canvas Histogram -->
+              <div class="mc-canvas-container">
+                <canvas id="mc-histogram-canvas" width="340" height="140"></canvas>
+              </div>
+
+              <div class="mc-stats-row">
+                <div class="mc-stat-item">
+                  <span class="mc-stat-label">Mean (µ)</span>
+                  <span class="mc-stat-val" id="mc-stat-mean">8.42 ps</span>
+                </div>
+                <div class="mc-stat-item">
+                  <span class="mc-stat-label">Std (σ)</span>
+                  <span class="mc-stat-val" id="mc-stat-std">0.68 ps</span>
+                </div>
+                <div class="mc-stat-item">
+                  <span class="mc-stat-label">3σ Spread</span>
+                  <span class="mc-stat-val" id="mc-stat-spread">±24.2%</span>
+                </div>
+                <div class="mc-stat-item">
+                  <span class="mc-stat-label">Yield (Cpk)</span>
+                  <span class="mc-stat-val" id="mc-stat-yield" style="color: var(--green-primary);">98.6%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sensitivity Ranking (Pareto Chart) -->
+            <div class="control-group">
+              <div class="control-group-title">
+                <span>Variance Sensitivity Ranking (Pareto)</span>
+                <span style="font-size: 9px; color: var(--text-muted); font-family: var(--font-mono);">CONTRIBUTION %</span>
+              </div>
+              <div class="pareto-bar-list">
+                <div class="pareto-item">
+                  <div class="pareto-header">
+                    <span>1. Nanosheet Thickness (ΔT_ns)</span>
+                    <span style="color: var(--cyan-primary); font-weight: 700;">38.4%</span>
+                  </div>
+                  <div class="pareto-bar-bg"><div class="pareto-bar-fill" style="width: 38.4%;"></div></div>
+                </div>
+                <div class="pareto-item">
+                  <div class="pareto-header">
+                    <span>2. EUV Focus Defocus (Gate L_g)</span>
+                    <span style="color: var(--cyan-primary); font-weight: 700;">27.1%</span>
+                  </div>
+                  <div class="pareto-bar-bg"><div class="pareto-bar-fill" style="width: 27.1%;"></div></div>
+                </div>
+                <div class="pareto-item">
+                  <div class="pareto-header">
+                    <span>3. Nano-TSV / Via Contact R</span>
+                    <span style="color: var(--cyan-primary); font-weight: 700;">18.5%</span>
+                  </div>
+                  <div class="pareto-bar-bg"><div class="pareto-bar-fill" style="width: 18.5%;"></div></div>
+                </div>
+                <div class="pareto-item">
+                  <div class="pareto-header">
+                    <span>4. Random Dopant Fluctuation (RDF)</span>
+                    <span style="color: var(--cyan-primary); font-weight: 700;">11.2%</span>
+                  </div>
+                  <div class="pareto-bar-bg"><div class="pareto-bar-fill" style="width: 11.2%;"></div></div>
+                </div>
+                <div class="pareto-item">
+                  <div class="pareto-header">
+                    <span>5. High-k Gate Oxide EOT</span>
+                    <span style="color: var(--cyan-primary); font-weight: 700;">4.8%</span>
+                  </div>
+                  <div class="pareto-bar-bg"><div class="pareto-bar-fill" style="width: 4.8%;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+
+      <!-- ------------------------------------------------------------------
+           CENTER: Large Interactive 3D Viewport
+           ------------------------------------------------------------------ -->
+      <section class="viewport-container" id="three-viewport">
+        <!-- 3D Viewport HUD Overlays -->
+        <div class="viewport-hud">
+          <div class="hud-top-bar">
+            <div class="hud-mode-indicator">
+              <div class="hud-tag" id="hud-mode-tag">DIGITAL TWIN</div>
+              <div class="hud-title" id="hud-mode-title">3D GigaFab Digital Twin – Cleanroom, AMHS & Subfab</div>
+            </div>
+
+            <div class="hud-stats-widget">
+              <span>FPS: <b id="hud-fps">60</b></span>
+              <span>Draws: <b id="hud-draw-calls">48</b></span>
+              <span>Polys: <b id="hud-triangles">184,200</b></span>
+            </div>
+          </div>
+
+          <!-- Bottom Bar: Quick Dock -->
+          <div class="hud-bottom-bar">
+            <div class="hud-quick-dock">
+              <button id="dock-reset-cam" class="dock-btn" title="Reset Camera View">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                  <path d="M3 3v5h5"></path>
+                </svg>
+                Reset View
+              </button>
+
+              <button id="dock-pause" class="dock-btn" title="Pause or Resume Simulations">
+                <span>⏸ Pause</span>
+              </button>
+
+              <button id="dock-wireframe" class="dock-btn" title="Toggle Engineering Wireframe">
+                <span>🔲 Wireframe</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode 2 Specific Scale Traverser Floating HUD -->
+        <div class="scale-navigator-hud" id="scale-navigator-hud" style="display: none;">
+          <div class="scale-hud-header">
+            <div>
+              <div class="scale-current-label" id="scale-current-name">APEX GigaFab Campus (1,000 m)</div>
+              <div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;" id="scale-current-desc">
+                Full semiconductor fabrication complex covering 1.2 km² with cleanroom mega-modules.
+              </div>
+            </div>
+            <div class="scale-scientific-badge" id="scale-current-sci">1.00 × 10³ m</div>
+          </div>
+
+          <div class="scale-steps-bar">
+            <div class="scale-step-node active" data-scale-idx="0">
+              <div class="scale-node-dot"></div>
+              <span class="scale-node-label">1 km</span>
+            </div>
+            <div class="scale-step-node" data-scale-idx="1">
+              <div class="scale-node-dot"></div>
+              <span class="scale-node-label">100 m</span>
+            </div>
+            <div class="scale-step-node" data-scale-idx="2">
+              <div class="scale-node-dot"></div>
+              <span class="scale-node-label">10 m</span>
+            </div>
+            <div class="scale-step-node" data-scale-idx="3">
+              <div class="scale-node-dot"></div>
+              <span class="scale-node-label">1 m</span>
+            </div>
+            <div class="scale-step-node" data-scale-idx="4">
+              <div class="scale-node-dot"></div>
+              <span class="scale-node-label">100 mm</span>
+            </div>
+            <div class="scale-step-node" data-scale-idx="5">
+              <div class="scale-node-dot"></div>
+              <span class="scale-node-label">10 mm</span>
+            </div>
+            <div class="scale-step-node" data-scale-idx="6">
+              <div class="scale-node-dot"></div>
+              <span class="scale-node-label">1 mm</span>
+            </div>
+            <div class="scale-step-node" data-scale-idx="7">
+              <div class="scale-node-dot"></div>
+              <span class="scale-node-label">100 µm</span>
+            </div>
+            <div class="scale-step-node" data-scale-idx="8">
+              <div class="scale-node-dot"></div>
+              <span class="scale-node-label">1 µm</span>
+            </div>
+            <div class="scale-step-node" data-scale-idx="9">
+              <div class="scale-node-dot"></div>
+              <span class="scale-node-label">100 nm</span>
+            </div>
+            <div class="scale-step-node" data-scale-idx="10">
+              <div class="scale-node-dot"></div>
+              <span class="scale-node-label">10 nm</span>
+            </div>
+            <div class="scale-step-node" data-scale-idx="11">
+              <div class="scale-node-dot"></div>
+              <span class="scale-node-label">0.2 nm</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 5: Multi-Scale Live Electrical Zoom Floating HUD -->
+        <div class="multi-scale-electrical-hud" id="multi-scale-electrical-hud">
+          <div class="electrical-hud-header">
+            <span class="electrical-hud-title">
+              <span class="electrical-hud-pulse"></span>
+              Live Electrical Zoom
+            </span>
+            <span style="font-size: 9px; font-family: var(--font-mono); color: var(--text-muted);" id="electrical-hud-scale">10⁻⁸ m Scale</span>
+          </div>
+          <div class="electrical-metrics-list">
+            <div class="electrical-metric-row">
+              <span class="metric-name">Threshold V_th:</span>
+              <span class="metric-data cyan" id="hud-vth-val">348 mV</span>
+            </div>
+            <div class="electrical-metric-row">
+              <span class="metric-name">Drive Current I_on:</span>
+              <span class="metric-data green" id="hud-ion-val">1.34 mA/µm</span>
+            </div>
+            <div class="electrical-metric-row">
+              <span class="metric-name">Intrinsic Gate Delay:</span>
+              <span class="metric-data amber" id="hud-tau-val">0.68 ps</span>
+            </div>
+            <div class="electrical-metric-row">
+              <span class="metric-name">Subthreshold Swing:</span>
+              <span class="metric-data" id="hud-ss-val">64.2 mV/dec</span>
+            </div>
+            <div class="electrical-metric-row">
+              <span class="metric-name">Channel Sheet R:</span>
+              <span class="metric-data" id="hud-rsheet-val">420 Ω/□</span>
+            </div>
+            <div class="electrical-metric-row">
+              <span class="metric-name">Gate Capacitance:</span>
+              <span class="metric-data" id="hud-cgg-val">0.82 fF/µm</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Dynamic Raycasting Tooltip -->
+        <div class="tooltip-3d" id="tooltip-3d">
+          <div class="t-title">Tool Name</div>
+          <div class="t-type">Subsystem</div>
+          <div class="t-desc">Engineering technical specification.</div>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------------------
+           RIGHT SIDEBAR: Contextual Panels & Engineering Analytics
+           ------------------------------------------------------------------ -->
+      <aside class="sidebar-right">
+        <!-- Panel Navigation Tabs -->
+        <nav class="panel-tabs">
+          <button class="panel-tab-btn active" data-tab="research">Research & Pedagogy</button>
+          <button class="panel-tab-btn" data-tab="subsystems">Critical Subsystems</button>
+          <button class="panel-tab-btn" data-tab="supplychain">Supply Chain Check</button>
+          <button class="panel-tab-btn" data-tab="circuits">ECE Circuit Lab</button>
+          <button class="panel-tab-btn" data-tab="defects">Defect & Yield</button>
+        </nav>
+
+        <!-- Tab 1: Research Analysis & Adaptive Pedagogy -->
+        <div class="tab-content-container tab-pane" data-tab-pane="research" style="display: flex;">
+          <div class="info-card">
+            <div class="info-card-header">
+              <span class="info-card-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                High-NA EUV Anamorphic Optics
+              </span>
+              <span class="info-badge badge-cyan">0.55 NA</span>
+            </div>
+            <p>
+              Standard 0.33 NA scanners use 4× isomorphic reduction. At 0.55 NA, the light rays hit the reflective reticle at extreme angles (up to 11.5°), causing severe 3D mask absorber shadowing. High-NA solves this with <strong>anamorphic optics (4× in X, 8× in Y)</strong>, splitting the reticle field in half and doubling mask throughput requirements.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-header">
+              <span class="info-card-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                Backside Power Delivery (BSPDN)
+              </span>
+              <span class="info-badge badge-violet">A16 / 2nm Node</span>
+            </div>
+            <p>
+              Traditional Frontside BEOL forces signal routing lines and power delivery rails to compete for 15+ metal layers, creating severe RC delays and up to 10% IR drop voltage sag. <strong>BSPDN (Intel PowerVia / TSMC SuperPower)</strong> moves the thick power grid entirely to the thinned backside (<500nm Si), connecting directly to Source/Drain with nano-TSVs.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-header">
+              <span class="info-card-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                Defectivity & Poisson Yield Modeling
+              </span>
+              <span class="info-badge badge-amber">Yield Science</span>
+            </div>
+            <p>
+              In extreme EUV (13.5 nm photon energy ≈ 91.8 eV), photon shot noise and stochastic defectivity (micro-bridging and line pinching) dominate. Yield is governed by Murphy's model:
+            </p>
+            <div class="equation-box">
+              <div class="equation-row">
+                <span class="math">Yield = ((1 - e^{-D_0 · A}) / (D_0 · A))²</span>
+              </div>
+              <div style="font-size: 10px; color: var(--text-muted); margin-top: 4px;">
+                Where D₀ is defect density (defects/cm²) and A is die area (858 mm² max reticle limit).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Critical Fab Subsystems -->
+        <div class="tab-content-container tab-pane" data-tab-pane="subsystems" style="display: none;">
+          <div class="info-card">
+            <div class="info-card-header">
+              <span class="info-card-title">AMHS Track Logistics</span>
+              <span class="info-badge badge-cyan">OHT Fleet</span>
+            </div>
+            <p>
+              Automated Material Handling System (AMHS) utilizing magnetic levitation Overhead Hoist Transport (OHT) running at 5 m/s. Inter-bay track loops carry sealed 25-wafer FOUPs between Litho, Etch, Deposition, and CMP bays with zero vibration transfer to tools.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-header">
+              <span class="info-card-title">Subfab Cryo Turbomolecular Pumps</span>
+              <span class="info-badge badge-violet">10⁻⁷ mbar</span>
+            </div>
+            <p>
+              High-NA EUV operates under extreme vacuum because 13.5 nm photons are absorbed by air. Edwards STP mag-lev turbo pumps coupled with dry backing pumps evacuate tin debris and maintain 10⁻⁷ mbar inside the projection optics box.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-header">
+              <span class="info-card-title">Ultrapure Water (UPW) Facility</span>
+              <span class="info-badge badge-green">18.2 MΩ·cm</span>
+            </div>
+            <p>
+              APEX GigaFab processes 12 million gallons/day of Ultrapure Water with resistivity of 18.2 MΩ·cm, Total Organic Carbon (TOC) &lt; 1 ppb, and zero particulates &gt; 10 nm for post-CMP and immersion rinse cycles, achieving 98.4% internal recycling.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-header">
+              <span class="info-card-title">Bedrock Vibration Isolation Caissons</span>
+              <span class="info-badge badge-amber">VC-G Standard</span>
+            </div>
+            <p>
+              Massive concrete and steel pillars anchored 35 meters into subterranean bedrock with pneumatic air springs and active electromagnetic piezo actuators. Damps out micro-tremors from nearby highways, earthquakes, and cooling towers down to &lt; 1.0 µm/s.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tab 3: Supply Chain Reality Check -->
+        <div class="tab-content-container tab-pane" data-tab-pane="supplychain" style="display: none;">
+          <!-- Mandatory Prominent Reality Check Alert -->
+          <div class="callout-alert">
+            <div class="callout-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Supply Chain Reality Check: Foundries vs Fabless
+            </div>
+            <div class="callout-desc">
+              <strong>NVIDIA does NOT own or operate manufacturing semiconductor fabs.</strong> NVIDIA is a pure fabless semiconductor architecture designer. All leading-edge AI chips (Blackwell, Rubin, Hopper) are manufactured by <strong>TSMC (Taiwan Semiconductor Manufacturing Company)</strong> using N4/N3/N2 nodes and packaged using TSMC's proprietary <strong>CoWoS (Chip-on-Wafer-on-Substrate)</strong> advanced packaging.
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-header">
+              <span class="info-card-title">Pure-Play Leading Foundries</span>
+              <span class="info-badge badge-cyan">Manufacturing</span>
+            </div>
+            <p>
+              • <strong>TSMC:</strong> Global leader in leading-edge logic (&gt;85% market share in sub-5nm AI chips). Operates GigaFabs in Hsinchu, Taichung, Tainan, and Arizona.<br>
+              • <strong>Samsung Foundry:</strong> Pioneer of GAA (Gate-All-Around) MBCFET at 3nm.<br>
+              • <strong>Intel Foundry (IFS):</strong> Commercializing Intel 18A with PowerVia backside power delivery.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-header">
+              <span class="info-card-title">Monopoly Toolmakers (WFE)</span>
+              <span class="info-badge badge-violet">Equipment Oligopoly</span>
+            </div>
+            <p>
+              • <strong>ASML (Netherlands):</strong> 100% global monopoly on EUV & High-NA EUV lithography.<br>
+              • <strong>Carl Zeiss SMT (Germany):</strong> Sole manufacturer of atomic-precision EUV Bragg projection mirrors.<br>
+              • <strong>Applied Materials (USA):</strong> Global leader in materials engineering, CMP, and PVD.<br>
+              • <strong>Lam Research (USA):</strong> Critical dominance in high-aspect-ratio plasma etch & atomic-layer etching.<br>
+              • <strong>Tokyo Electron (TEL, Japan):</strong> Market dominance in coater/developer tracks inline with EUV.<br>
+              • <strong>KLA Corporation (USA):</strong> Process control, optical inspection, and e-beam defect metrology.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-header">
+              <span class="info-card-title">Raw Materials & Substrates</span>
+              <span class="info-badge badge-green">Chemicals</span>
+            </div>
+            <p>
+              • <strong>Shin-Etsu Handotai & SUMCO (Japan):</strong> Supply &gt;55% of electronic-grade 300mm monocrystalline silicon ingots (99.999999999% purity).<br>
+              • <strong>JSR & Tokyo Ohka Kogyo (TOK):</strong> State-of-the-art metal oxide photoresists (MOx) for High-NA EUV.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tab 4: ECE Circuit Lab (Feature 1 & Feature 2) -->
+        <div class="tab-content-container tab-pane" data-tab-pane="circuits" style="display: none;">
+          <div class="info-card">
+            <div class="info-card-header">
+              <span class="info-card-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                Process-to-Device-to-Circuit Chain
+              </span>
+              <span class="info-badge badge-cyan">Live Synthesis</span>
+            </div>
+            <p>
+              Couples microscopic physical parameters (EUV dose, nanosheet dimensions, nano-TSV resistance) directly to gate delay and SRAM stability:
+            </p>
+            <div class="circuit-live-grid">
+              <div class="circuit-metric-box">
+                <span class="circuit-metric-label">Inverter Delay (t_pd)</span>
+                <span class="circuit-metric-val" id="circ-tpd-val">2.84 ps</span>
+                <span class="circuit-metric-sub">Fan-Out 1 Unloaded</span>
+              </div>
+              <div class="circuit-metric-box">
+                <span class="circuit-metric-label">FO4 Inverter Delay</span>
+                <span class="circuit-metric-val" id="circ-fo4-val">8.42 ps</span>
+                <span class="circuit-metric-sub">Standard Logic Benchmark</span>
+              </div>
+              <div class="circuit-metric-box">
+                <span class="circuit-metric-label">11-Stage Ring Osc Freq</span>
+                <span class="circuit-metric-val" id="circ-fosc-val">16.02 GHz</span>
+                <span class="circuit-metric-sub">f_osc = 1 / (22 · t_pd)</span>
+              </div>
+              <div class="circuit-metric-box">
+                <span class="circuit-metric-label">Active Power (Dyn)</span>
+                <span class="circuit-metric-val" id="circ-pdyn-val">1.48 µW/gate</span>
+                <span class="circuit-metric-sub">@ 0.75V V_DD, 5 GHz</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-header">
+              <span class="info-card-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                6T SRAM Static Noise Margin (SNM)
+              </span>
+              <span class="info-badge badge-violet">Memory Stability</span>
+            </div>
+            <p>
+              Evaluates stability of a standard 6T SRAM bitcell using analytical butterfly curve modeling under the current GAA nanosheet parameters:
+            </p>
+            <div class="circuit-live-grid">
+              <div class="circuit-metric-box">
+                <span class="circuit-metric-label">Read SNM (RSNM)</span>
+                <span class="circuit-metric-val" id="circ-rsnm-val" style="color: var(--green-primary);">168 mV</span>
+                <span class="circuit-metric-sub">Read Stability Margin</span>
+              </div>
+              <div class="circuit-metric-box">
+                <span class="circuit-metric-label">Hold SNM (HSNM)</span>
+                <span class="circuit-metric-val" id="circ-hsnm-val" style="color: var(--cyan-primary);">284 mV</span>
+                <span class="circuit-metric-sub">Standby Retention</span>
+              </div>
+              <div class="circuit-metric-box">
+                <span class="circuit-metric-label">Write Trip Point (WTP)</span>
+                <span class="circuit-metric-val" id="circ-wtp-val">342 mV</span>
+                <span class="circuit-metric-sub">Writeability Margin</span>
+              </div>
+              <div class="circuit-metric-box">
+                <span class="circuit-metric-label">Static Leakage Current</span>
+                <span class="circuit-metric-val" id="circ-leakage-val">18.4 pA/cell</span>
+                <span class="circuit-metric-sub">Subthreshold + GIDL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 5: Defect & Yield Visualizer (Feature 4) -->
+        <div class="tab-content-container tab-pane" data-tab-pane="defects" style="display: none;">
+          <div class="info-card">
+            <div class="info-card-header">
+              <span class="info-card-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                Interactive 3D Defect Injection
+              </span>
+              <button id="btn-clear-defects" class="btn-preset" style="padding: 2px 8px; font-size: 9px; color: var(--green-primary); border-color: var(--green-primary);">Clear Defects</button>
+            </div>
+            <p>
+              Inject sub-micron physical flaws into the 3D GigaFab and Transistor models to analyze circuit failure modes and yield fallout:
+            </p>
+            <div class="defect-grid">
+              <div class="defect-chip active" data-defect-id="none">
+                <div class="defect-header">
+                  <span class="defect-name">Nominal (Clean)</span>
+                  <span class="defect-severity severity-moderate">Baseline</span>
+                </div>
+                <span style="font-size: 9px; color: var(--text-muted);">Defect-free ISO 1 cleanroom wafer</span>
+              </div>
+
+              <div class="defect-chip" data-defect-id="particle">
+                <div class="defect-header">
+                  <span class="defect-name">Nano-Particle</span>
+                  <span class="defect-severity severity-high">Physical</span>
+                </div>
+                <span style="font-size: 9px; color: var(--text-muted);">Foreign slurry particle bridging adjacent sheets</span>
+              </div>
+
+              <div class="defect-chip" data-defect-id="bridge">
+                <div class="defect-header">
+                  <span class="defect-name">Sheet Stiction Short</span>
+                  <span class="defect-severity severity-critical">Fatal</span>
+                </div>
+                <span style="font-size: 9px; color: var(--text-muted);">Release etch surface tension collapsing sheets 1 & 2</span>
+              </div>
+
+              <div class="defect-chip" data-defect-id="void">
+                <div class="defect-header">
+                  <span class="defect-name">Nano-TSV Void</span>
+                  <span class="defect-severity severity-high">Open Via</span>
+                </div>
+                <span style="font-size: 9px; color: var(--text-muted);">Electromigration void in backside power contact</span>
+              </div>
+
+              <div class="defect-chip" data-defect-id="pinhole">
+                <div class="defect-header">
+                  <span class="defect-name">HKMG Pinhole</span>
+                  <span class="defect-severity severity-critical">Dielectric</span>
+                </div>
+                <span style="font-size: 9px; color: var(--text-muted);">HfO2 oxide rupture causing catastrophic gate leakage</span>
+              </div>
+
+              <div class="defect-chip" data-defect-id="collapse">
+                <div class="defect-header">
+                  <span class="defect-name">Pattern Collapse</span>
+                  <span class="defect-severity severity-critical">Litho</span>
+                </div>
+                <span style="font-size: 9px; color: var(--text-muted);">High-aspect EUV resist line tipping / pinching</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Circuit Failure Mode Alert Banner -->
+          <div class="defect-fail-banner" id="defect-fail-banner">
+            <div class="defect-fail-title">
+              <span id="defect-status-icon">✓</span>
+              <span id="defect-status-title">STATUS: NOMINAL DEFECT-FREE OPERATION</span>
+            </div>
+            <p id="defect-status-desc" style="font-size: 11px; color: #f1f5f9; line-height: 1.45;">
+              All standard cells, SRAM bitcells, and interconnect lines functioning within ±3σ design specification.
+            </p>
+          </div>
+
+          <!-- Yield Impact Model -->
+          <div class="info-card">
+            <div class="info-card-header">
+              <span class="info-card-title">Poisson & Murphy Yield Impact</span>
+              <span class="info-badge badge-amber">Die Area = 858 mm²</span>
+            </div>
+            <div class="yield-dials-row">
+              <div class="yield-dial-box">
+                <span class="yield-dial-val good" id="yield-pct-val">94.2%</span>
+                <span class="yield-dial-label">Chip Yield</span>
+              </div>
+              <div class="yield-dial-box">
+                <span class="yield-dial-val good" id="yield-dpw-val">78 / 82</span>
+                <span class="yield-dial-label">Good Dies (DPW)</span>
+              </div>
+              <div class="yield-dial-box">
+                <span class="yield-dial-val good" id="yield-d0-val">0.07</span>
+                <span class="yield-dial-label">D0 (defects/cm²)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Main Application Logic Script -->
+  <script src="app.js"></script>
+</body>
+</html>

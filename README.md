@@ -1,93 +1,94 @@
-# Semiconductor Visualization – APEX FAB
-**Interactive 3D Digital Twin & Advanced ECE Educational Simulation Platform**
+# Semiconductor Visualization: APEX FAB
 
-A production-ready, interactive 3D digital twin and multi-physics semiconductor simulation suite modeling a next-generation sub-2nm GigaFab complex across 12 orders of physical magnitude.
+An interactive 3D model of a modern semiconductor fab, plus a set of educational simulations that connect process parameters to transistor behavior to circuit performance. It runs in the browser and is built for learning, not for real process design.
 
----
+## Running it locally
 
-## 🚀 How to Launch and Test
+From the project folder, start a simple local server:
 
-You can run the platform locally using Python's built-in HTTP server or Node.js `npx serve`:
-
-### Option A: Using Python (Recommended)
-Open PowerShell or Command Prompt in this folder:
-```powershell
-cd "c:\Users\sanja\OneDrive\Desktop\Semiconductor 3d model"
+```
 python -m http.server 8085
 ```
-Then navigate your browser to:
-👉 **[http://localhost:8085](http://localhost:8085)**
 
-### Option B: Using Node.js
-```powershell
-cd "c:\Users\sanja\OneDrive\Desktop\Semiconductor 3d model"
+Then open http://localhost:8085 in your browser.
+
+If you prefer Node:
+
+```
 npx serve -l 8085
 ```
-Or simply double-click `index.html` to open it directly in Chrome, Edge, or Firefox.
 
----
+You can also open `index.html` directly in Chrome, Edge, or Firefox.
 
-## 🔬 Core Engineering Modules (100% Baseline Preserved)
+## The 3D modules
 
-1. **Module 01 – Interactive 3D GigaFab Digital Twin**: Continuous multi-tier Explode Slider (0% – 100%) isolating cleanroom ceiling FFUs, overhead AMHS hoist tracks with animated FOUP pods transporting 300mm wafers, tool bays (ASML High-NA EUV, TEL Track, Lam Etch, AMAT CMP, KLA Metrology), raised waffle floor, subfab cryo turbopumps & scrubbers, and bedrock anti-seismic caissons.
-2. **Module 02 – 12 Orders of Magnitude Scale Journey**: Traverses scales from $10^3\text{ m}$ (1.00 km fab campus) down to $10^{-10}\text{ m}$ (0.2 nm silicon atomic crystal lattice) with camera transitions and Auto Scale Tour.
-3. **Module 03 – High-NA EUV Scanner Lab (0.55 NA vs 0.33 NA)**: Extreme Ultraviolet ($13.5\text{ nm}$) Laser-Produced Plasma (LPP) tin droplet source, Mo/Si collector mirror, anamorphic reticle ($4\times\text{ X}, 8\times\text{ Y}$), light-cone ray tracing, and dynamic Rayleigh optics equations ($CD = k_1 \frac{\lambda}{NA}$, $DOF = k_2 \frac{\lambda}{NA^2}$).
-4. **Module 04 – GAA Nanosheet & Backside Power 3D Transistor Lab**: Three vertically stacked nanosheets wrapped 360° in High-k Metal Gate ($\text{HfO}_2/\text{TiN}$), real-time animated electron drift flow driven by gate voltage $V_{GS}$, and Backside Power Delivery (BSPDN / PowerVia / SuperPower) with nano-TSVs contacting Source/Drain epitaxy.
-5. **Module 05 – 2.5D / 3D Packaging & HBM4 Exploder**: Multi-layer explosion isolating organic substrate, BGA solder balls, silicon interposer with TSVs and LSI bridges, compute die tiles, and 6× 16-high stacked HBM4 DRAM memory cubes delivering $19.8\text{ TB/s}$ aggregate bandwidth.
+**1. Fab digital twin.** A 3D model of a fab with an explode slider (0 to 100%) that separates the layers: ceiling fan filter units, overhead wafer transport tracks with animated FOUPs carrying 300 mm wafers, the tool bays (ASML High-NA EUV, TEL track, Lam etch, AMAT CMP, KLA metrology), the raised floor, the sub-fab with pumps and scrubbers, and the foundation.
 
----
+**2. Scale journey.** A camera zoom from about 10^3 m (the fab campus) down to 10^-10 m (the silicon crystal lattice). There is an auto tour mode that steps through each scale.
 
-## ⚡ Integrated Advanced ECE Educational Simulation Platform
+**3. EUV scanner lab.** Compares a 0.55 NA High-NA scanner with a 0.33 NA one. It shows the 13.5 nm tin-plasma light source, the collector mirror, the anamorphic reticle (4x in X, 8x in Y), and the light path through the optics. The resolution and depth of focus update live from the Rayleigh equations: CD = k1 * wavelength / NA and DOF = k2 * wavelength / NA^2.
 
-### Feature 1 – Process-to-Device-to-Circuit Chain
-- **Interactive Process Parameter Controls**:
-  - EUV Dose ($25 - 75\text{ mJ/cm}^2$) & Focus Offset ($-25\text{ to }+25\text{ nm}$)
-  - Nanosheet Thickness $T_{ns}$ ($3.0 - 8.0\text{ nm}$) & Width $W_{ns}$ ($15 - 45\text{ nm}$)
-  - Backside Nano-TSV / Contact Resistance $R_{via}$ ($3 - 50\ \Omega$)
-  - High-k Gate Dielectric EOT ($0.70 - 1.80\text{ nm}$)
-- **Physics Chain Solvers**:
-  - Quantum confinement subband shift: $\Delta E_C \propto \frac{\hbar^2 \pi^2}{2 m^* T_{ns}^2}$
-  - Short-channel roll-off & DIBL: $V_{th} = V_{th0} + \Delta E_C + \Delta EOT - \frac{DIBL \cdot V_{DD}}{1000}$
-  - Drive current $I_{on}$, ballistic transport efficiency, and series resistance penalty
-  - Gate capacitance $C_{gg}$ and intrinsic gate delay $\tau = \frac{C_{gg} V_{DD}}{I_{on}}$
-- **Live Circuit Benchmarks**:
-  - Inverter unloaded delay $t_{pd}$ and Fan-Out-of-4 (FO4) benchmark delay
-  - 11-stage CMOS Ring Oscillator frequency: $f_{osc} = \frac{1}{2 \cdot N \cdot t_{pd}}$
-  - Dynamic switching power $P_{dyn} = \alpha C_{load} V_{DD}^2 f$ and static cell leakage
-  - 6T SRAM Bitcell Static Noise Margin (Read SNM, Hold HSNM, and Write Trip Point)
+**4. Nanosheet transistor and backside power.** Three stacked nanosheets wrapped all the way around by a HfO2/TiN high-k metal gate, with animated electron flow that responds to gate voltage. It also shows backside power delivery with nano-TSVs reaching the source/drain epitaxy.
 
-### Feature 2 – Process Variation & Monte Carlo Engine
-- Quick-run Monte Carlo engine (50, 100, 200 samples) with Box-Muller Gaussian variation of physical gate length, nanosheet thickness, contact resistance, and Random Dopant Fluctuation (RDF).
-- Interactive HTML5 Canvas distribution histogram with dynamic binning, mean ($\mu$), standard deviation ($\sigma$), 3-sigma spread, and statistical Cpk yield estimation.
-- Dropdown metric selector: FO4 Delay, Threshold $V_{th}$, Drive Current $I_{on}$, SRAM SNM, and Active Power.
-- Variance sensitivity Pareto ranking highlighting percentage contribution of individual process parameters to total circuit variance.
+**5. Advanced packaging and HBM4.** An exploded view of the package: organic substrate, solder balls, silicon interposer with TSVs and bridges, compute dies, and six 16-high HBM4 stacks, with a combined bandwidth of 19.8 TB/s.
 
-### Feature 3 – Step-by-Step Process Flow Simulator
-- Sequential 10-step fabrication flow:
-  1. *Superlattice Epitaxy*: Alternating Si / $\text{Si}_{0.7}\text{Ge}_{0.3}$ nanosheet stack growth.
-  2. *Fin Definition & STI*: High-NA EUV patterning and shallow trench isolation oxide fill.
-  3. *Dummy Poly Gate & Hardmask*: Sacrificial gate patterning defining channel length.
-  4. *Inner Spacer Cavity & Epitaxy*: Selective wet etch of SiGe ends and Si:P Source/Drain epitaxy.
-  5. *Interlayer Dielectric & Planarization*: Oxide gap-fill and chemical mechanical polishing (CMP).
-  6. *Sacrificial Gate Removal & SiGe Selective Etch*: High-selectivity wet etch releasing suspended Si nanosheets.
-  7. *360° Conformal HKMG Gate Stack*: Atomic layer deposition (ALD) of $\text{HfO}_2$ dielectric and TiN work function metal.
-  8. *Frontside MOL Contacts & M0 Interconnect*: Ruthenium local interconnects and power rails.
-  9. *Carrier Wafer Bonding & Backside Thinning*: Wafer inversion, grind, CMP, and nano-TSV etch to Source/Drain.
-  10. *Backside Metallization (BSPDN)*: Dual damascene copper power rails and passivation.
-- Synchronized 3D cross-section wafer model updates and live electrical state extraction at each step (passive substrate $\to$ open channel $\to$ functional GAA transistor $\to$ low-IR backside network).
+## The simulation platform
 
-### Feature 4 – Defect & Yield Visualizer
-- Direct 3D defect injection into the active model:
-  - **Nano-Particle**: Foreign slurry particle bridging adjacent sheets.
-  - **Sheet Stiction Short**: Capillary collapse causing permanent short-circuit fault.
-  - **Nano-TSV Void**: Electromigration open in backside power contact.
-  - **HKMG Pinhole**: Localized dielectric breakdown with severe quantum gate leakage.
-  - **Pattern Collapse**: High-aspect EUV resist tipping causing open signal net.
-- Dynamic circuit failure mode alert banner showing real-time impact on timing closure, bitcell operability, and leakage surges.
-- Quantitative Poisson ($Y = e^{-D_0 A}$) and Murphy yield models calculating chip yield percentage and net good dies per 300mm wafer (DPW).
+### Process to device to circuit
 
-### Feature 5 – Multi-Scale Live Electrical Zoom
-- Persistent translucent viewport HUD (`#multi-scale-electrical-hud`) maintaining real-time physical-to-electrical synchronization:
-  - Displays active scale exponent ($10^3\text{ m}$ Campus down to $10^{-10}\text{ m}$ Lattice).
-  - Live extracted electrical quantities: Threshold $V_{th}$, Drive Current $I_{on}$, Intrinsic Delay $\tau$, Subthreshold Swing $SS$, Channel Sheet Resistance $R_{sheet}$, and Gate Capacitance $C_{gg}$.
-  - Instantly pulses and updates as the user navigates zoom levels, alters process parameters, or injects defects.
+Sliders control the main process parameters:
+
+- EUV dose: 25 to 75 mJ/cm^2
+- Focus offset: -25 to +25 nm
+- Nanosheet thickness: 3.0 to 8.0 nm
+- Nanosheet width: 15 to 45 nm
+- Backside via resistance: 3 to 50 ohms
+- Gate dielectric EOT: 0.70 to 1.80 nm
+
+These feed a chain of simplified physics models:
+
+- Quantum confinement shifts the threshold voltage, scaling roughly as 1 / T_ns^2.
+- Threshold voltage is Vth = Vth0 + the confinement shift + the EOT term - (DIBL * VDD / 1000).
+- Drive current accounts for ballistic transport efficiency and the series resistance penalty.
+- Gate capacitance and intrinsic delay follow from tau = Cgg * VDD / Ion.
+
+The results show up as circuit-level numbers: inverter delay, FO4 delay, the frequency of an 11-stage ring oscillator (f = 1 / (2 * N * tpd)), dynamic power (alpha * C * VDD^2 * f), leakage, and the 6T SRAM noise margins (read, hold, and write trip point).
+
+### Monte Carlo variation
+
+Runs 50, 100, or 200 samples with Gaussian variation (Box-Muller) in gate length, nanosheet thickness, contact resistance, and random dopant fluctuation. The results are drawn as a histogram on an HTML5 canvas, with mean, standard deviation, 3-sigma spread, and a Cpk estimate. You can pick which metric to plot: FO4 delay, Vth, Ion, SRAM noise margin, or active power. A Pareto chart shows how much each parameter contributes to the total variance.
+
+### Process flow
+
+A 10-step walkthrough of how the transistor is built. The 3D cross-section and the extracted electrical values update at each step.
+
+1. Superlattice epitaxy: alternating Si and Si0.7Ge0.3 layers.
+2. Fin definition and shallow trench isolation, patterned with High-NA EUV.
+3. Dummy poly gate and hardmask.
+4. Inner spacer cavity etch and Si:P source/drain epitaxy.
+5. Interlayer dielectric fill and CMP.
+6. Dummy gate removal and selective SiGe etch, which releases the silicon nanosheets.
+7. Conformal HfO2 and TiN gate stack deposited by ALD.
+8. Frontside contacts and M0 interconnect (ruthenium).
+9. Carrier wafer bonding, backside thinning, and nano-TSV etch to the source/drain.
+10. Backside copper power rails and passivation.
+
+### Defects and yield
+
+You can inject a defect directly into the 3D model:
+
+- Nano-particle bridging two sheets
+- Sheet stiction short
+- Nano-TSV void
+- High-k pinhole
+- Pattern collapse
+
+A banner reports what the defect does to timing, SRAM operation, and leakage. The yield section calculates chip yield with the Poisson model (Y = exp(-D0 * A)) and the Murphy model, and estimates good dies per 300 mm wafer.
+
+### Live electrical HUD
+
+A translucent overlay in the viewport (`#multi-scale-electrical-hud`) shows the current scale and the main electrical values: Vth, Ion, intrinsic delay, subthreshold swing, sheet resistance, and gate capacitance. It updates when you zoom, change a process parameter, or inject a defect.
+
+## Notes
+
+This is a teaching tool. The device and circuit models are simplified and the numbers are illustrative, not calibrated to any real process node.
